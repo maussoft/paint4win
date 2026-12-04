@@ -224,7 +224,13 @@ when it does not fit.
 ## Command line
 
     paint4win [file]
+    paint4win -
     paint4win --demo
+
+`-` reads the picture from the standard input and opens it as a new picture
+without a file, for example `type shot.png | paint4win -` in a command prompt.
+[snip4win](https://github.com/mevdschee/snip4win) starts paint4win this way
+to edit a snip.
 
 `--demo` is for screenshots of paint4win itself: it opens with a picture
 that is made up, of a program that does not exist, and with the settings of

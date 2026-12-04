@@ -36,13 +36,17 @@ func main() {
 	os.Exit(ui.Run(version, parseArgs(os.Args[1:])))
 }
 
-// parseArgs reads the command line: the picture to open. "--demo" opens
-// with a picture that is made up, for screenshots of paint4win itself.
+// parseArgs reads the command line: the picture to open. "-" reads
+// the picture from the standard input, which is how snip4win hands over a
+// snip. "--demo" opens with a picture that is made up, for screenshots of
+// paint4win itself.
 func parseArgs(args []string) (opts ui.Options) {
 	for _, arg := range args {
 		switch strings.ToLower(arg) {
 		case "--demo", "/demo":
 			opts.Demo = true
+		case "-":
+			opts.Stdin = true
 		default:
 			if opts.Path == "" && arg != "" {
 				opts.Path = arg

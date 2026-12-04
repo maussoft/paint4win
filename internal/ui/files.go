@@ -4,6 +4,7 @@ package ui
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -122,6 +123,28 @@ func (a *App) open(path string) bool {
 	a.cfg.OpenDir = filepath.Dir(path)
 	a.keepSettings()
 	return true
+}
+
+// openStdin makes the picture that comes in on the standard input the
+// picture of the window. It is a new one: it has no file and is not saved.
+func (a *App) openStdin() {
+	restore := waitCursor()
+	var p *paint.Picture
+	data, err := io.ReadAll(io.LimitReader(os.Stdin, maxFile+1))
+	if err == nil && len(data) > maxFile {
+		err = paint.ErrTooLarge
+	}
+	if err == nil {
+		p, err = paint.Decode(data, a.typer)
+	}
+	restore()
+	if err != nil {
+		a.wnd.Hwnd().MessageBox("Cannot open the picture from the standard input.\n\n"+reason(err), appName, co.MB_ICONEXCLAMATION)
+		return
+	}
+	a.setPicture(p, "")
+	a.dirty = true
+	a.update()
 }
 
 // readFile reads a file that is not too large to be a picture.

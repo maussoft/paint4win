@@ -162,8 +162,9 @@ var white = color.RGBA{0xFF, 0xFF, 0xFF, 0xFF}
 
 // Options are the command line arguments.
 type Options struct {
-	Path string // the file to open
-	Demo bool   // open with a picture that is made up, and keep no settings
+	Path  string // the file to open
+	Stdin bool   // open the picture that comes in on the standard input
+	Demo  bool   // open with a picture that is made up, and keep no settings
 }
 
 // App is the main window with its picture.
@@ -399,6 +400,8 @@ func (a *App) events() {
 			a.demo()
 		case a.opts.Path != "":
 			a.open(a.opts.Path)
+		case a.opts.Stdin:
+			a.openStdin()
 		}
 		return 0
 	})
