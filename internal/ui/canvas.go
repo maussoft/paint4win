@@ -1172,6 +1172,7 @@ func (c *Canvas) release(pt win.POINT) {
 			a.pic.Cancel()
 			c.sel = nil
 			c.refresh()
+			a.update()
 		default:
 			a.pic.End()
 			a.changed()

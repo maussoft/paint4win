@@ -598,7 +598,7 @@ func (a *App) command(id uint16) {
 		restore()
 		a.changed()
 	case cmdFilled:
-		a.cfg.Filled = !a.cfg.Filled
+		a.cfg.Filled = !a.filled()
 		a.keepSettings()
 		if o := v.selected(); o != nil && fillable(o) {
 			a.restyle(func(n *paint.Object) {
@@ -633,6 +633,16 @@ func (a *App) command(id uint16) {
 // fillable tells that an object can have an inside or not.
 func fillable(o *paint.Object) bool {
 	return o.Kind == paint.Rect || o.Kind == paint.Ellipse || o.Kind == paint.Text
+}
+
+// filled tells that shapes are filled, as the button in the toolbar shows:
+// whether the object that is selected has an inside, and without one that
+// can have it, what was chosen last. A new shape gets what the button shows.
+func (a *App) filled() bool {
+	if o := a.view.selected(); o != nil && fillable(o) {
+		return o.Fill.A != 0
+	}
+	return a.cfg.Filled
 }
 
 // lined tells that an object has a line of a width.
@@ -680,7 +690,7 @@ func (a *App) allowed(id uint16) bool {
 func (a *App) checked(id uint16) bool {
 	switch {
 	case id == cmdFilled:
-		return a.cfg.Filled
+		return a.filled()
 	case id >= cmdToolFirst && id < cmdToolFirst+uint16(toolCount):
 		return tool(id-cmdToolFirst) == a.tool
 	case id >= cmdWidthFirst && int(id-cmdWidthFirst) < len(config.Widths):
@@ -942,7 +952,7 @@ func (a *App) style(o *paint.Object, second bool) *paint.Object {
 	switch {
 	case o.Kind == paint.Highlight:
 		n.Ink = a.highlightColor()
-	case o.Kind == paint.Callout, fillable(o) && a.cfg.Filled:
+	case o.Kind == paint.Callout, fillable(o) && a.filled():
 		n.Fill = inside
 	}
 	if o.Kind == paint.Callout {

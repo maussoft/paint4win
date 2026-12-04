@@ -118,7 +118,8 @@ Every tool has a letter. The letters work when no text is being typed.
   `]` make it thinner and wider. The pencil, the brush and the eraser each
   have a size of their own, and the other tools share one.
 - Filled Shapes, the last button of the toolbar, fills a new rectangle or
-  ellipse with colour 2.
+  ellipse with colour 2. With a shape selected the button shows whether that
+  shape is filled, and a click on it changes the shape.
 - Shift keeps the line of the pencil, the brush and the eraser level, turns
   a line or an arrow in steps of 45 degrees and makes a rectangle a square
   and an ellipse a circle.
