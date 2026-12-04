@@ -197,6 +197,7 @@ so nothing of an older picture is left at the end of it.
 | Ctrl+Z                        | Undo                                           |
 | Ctrl+Y, Ctrl+Shift+Z          | Redo                                           |
 | Ctrl+X, Ctrl+C, Ctrl+V        | Cut, copy and paste                            |
+| Ctrl+Shift+C                  | Copy all of the picture, whatever is selected  |
 | Ctrl+A                        | Mark all of the picture                        |
 | Ctrl+Shift+X                  | Crop to what is marked                         |
 | Delete                        | Take off the object, or clear what is marked   |
@@ -216,7 +217,13 @@ so nothing of an older picture is left at the end of it.
 A picture file that is dropped on the window is opened.
 
 Copy puts an object on the clipboard as the object, for paint4win, and as a
-picture, for every other program. Paste takes an object of paint4win, a
+picture, for every other program. With a part marked it copies that part, and
+with nothing selected all of the picture. What was just drawn is still
+selected, so use Copy Picture (Ctrl+Shift+C) to copy all of the picture
+whatever is selected. Every program gets it as it shows, without the objects
+and the pixels under them.
+
+Paste takes an object of paint4win, a
 picture or a text. A picture that is pasted into a new, empty picture
 becomes the picture. Into another one it is an object, and the picture grows
 when it does not fit.

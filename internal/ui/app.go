@@ -97,6 +97,7 @@ const (
 	cmdRedo
 	cmdCut
 	cmdCopy
+	cmdCopyPicture
 	cmdPaste
 	cmdDelete
 	cmdSelectAll
@@ -290,6 +291,7 @@ func buildMenu() win.HMENU {
 		nil,
 		cmdCut, "Cu&t\tCtrl+X",
 		cmdCopy, "&Copy\tCtrl+C",
+		cmdCopyPicture, "Copy P&icture\tCtrl+Shift+C",
 		cmdPaste, "&Paste\tCtrl+V",
 		cmdDelete, "&Delete\tDel",
 		nil,
@@ -365,6 +367,7 @@ func accelerators() win.HACCEL {
 		win.ACCEL{FVirt: shift, Key: co.VK('Z'), Cmd: cmdRedo},
 		win.ACCEL{FVirt: ctrl, Key: co.VK('X'), Cmd: cmdCut},
 		win.ACCEL{FVirt: ctrl, Key: co.VK('C'), Cmd: cmdCopy},
+		win.ACCEL{FVirt: shift, Key: co.VK('C'), Cmd: cmdCopyPicture},
 		win.ACCEL{FVirt: ctrl, Key: co.VK('V'), Cmd: cmdPaste},
 		win.ACCEL{FVirt: ctrl, Key: co.VK('A'), Cmd: cmdSelectAll},
 		win.ACCEL{FVirt: shift, Key: co.VK('X'), Cmd: cmdCrop},
@@ -533,6 +536,9 @@ func (a *App) command(id uint16) {
 		a.cut()
 	case cmdCopy:
 		a.copy()
+	case cmdCopyPicture:
+		v.settle()
+		a.copyPicture()
 	case cmdPaste:
 		a.paste()
 	case cmdDelete:
@@ -739,6 +745,7 @@ func (a *App) contextMenu(at win.POINT) {
 	items := []any{
 		cmdCut, "Cu&t\tCtrl+X",
 		cmdCopy, "&Copy\tCtrl+C",
+		cmdCopyPicture, "Copy P&icture\tCtrl+Shift+C",
 		cmdPaste, "&Paste\tCtrl+V",
 		cmdDelete, "&Delete\tDel",
 	}

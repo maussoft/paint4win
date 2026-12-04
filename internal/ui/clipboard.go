@@ -146,6 +146,16 @@ func (a *App) copy() bool {
 	case v.marked():
 		part = v.marquee
 	}
+	return a.copyPart(part, clips)
+}
+
+// copyPicture puts all of the picture on the clipboard, whatever is
+// selected: as it shows, without the objects.
+func (a *App) copyPicture() bool { return a.copyPart(a.pic.Bounds(), nil) }
+
+// copyPart puts a part of the picture on the clipboard as a bitmap, after
+// what else goes there. It reports whether that worked.
+func (a *App) copyPart(part image.Rectangle, clips []clip) bool {
 	restore := waitCursor()
 	if !part.Empty() {
 		clips = append(clips, clip{cfDIB, paint.DIB(a.pic.Image().SubImage(part).(*image.RGBA))})
