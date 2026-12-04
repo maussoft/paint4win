@@ -14,7 +14,7 @@ func TestSaveAndLoad(t *testing.T) {
 		t.Fatalf("without a file: %+v", got)
 	}
 	s := Default()
-	s.Color1, s.Color2, s.Width, s.Eraser, s.Filled = "#ED1C24", "#FFF200", 8, 32, true
+	s.Color1, s.Color2, s.Width, s.Pencil, s.Brush, s.Eraser, s.Filled = "#ED1C24", "#FFF200", 8, 2, 20, 32, true
 	s.Highlight, s.Hide = HighlightPink, HideBlur
 	s.Font, s.FontSize, s.Bold, s.Italic = "Arial", 32, true, true
 	s.Custom = []string{"#123456", "#abcdef"}
@@ -31,7 +31,7 @@ func TestSaveAndLoad(t *testing.T) {
 		t.Fatalf("with a broken file: %+v", got)
 	}
 	os.WriteFile(filepath.Join(dir, "settings.json"), []byte(`{"width":5}`), 0o600)
-	if got := Load(dir); got.Width != 5 || got.Color1 != "#000000" || got.Font != "Segoe UI" {
+	if got := Load(dir); got.Width != 5 || got.Pencil != 1 || got.Brush != 8 || got.Color1 != "#000000" || got.Font != "Segoe UI" {
 		t.Fatalf("with a partial file: %+v", got)
 	}
 	// Values that make no sense give way to the defaults.

@@ -922,7 +922,7 @@ func (c *Canvas) press(pt win.POINT, second, double bool) {
 	case toolPencil, toolBrush, toolEraser:
 		c.deselect()
 		c.unmark()
-		tip, ink, width := paint.Pencil, a.color1(), a.cfg.Width
+		tip, ink := paint.Pencil, a.color1()
 		if second {
 			ink = a.color2()
 		}
@@ -930,9 +930,9 @@ func (c *Canvas) press(pt win.POINT, second, double bool) {
 		case toolBrush:
 			tip = paint.Brush
 		case toolEraser:
-			ink, width = a.color2(), a.cfg.Eraser
+			ink = a.color2()
 		}
-		c.stroke = a.pic.Stroke(tip, ink, width, at)
+		c.stroke = a.pic.Stroke(tip, ink, a.width(), at)
 		c.begin(dragStroke)
 		c.moved = true
 		c.showStroke(c.stroke.Bounds())

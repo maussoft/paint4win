@@ -26,6 +26,8 @@ only network access is the update check that you start yourself.
   this session or after the file was saved and opened again.
 - The pencil, the brush, the eraser and the fill are paint, as in the classic
   Paint: pixels, and nothing to click on afterwards.
+- A pencil for thin, sharp lines and a round brush with a smooth edge. Each
+  remembers its own size, and so does the eraser.
 - A picture is saved as a normal PNG file. The objects are in a part of that
   file that other programs skip. See "The PNG file".
 - Arrows with a head that fits the width of their line.
@@ -43,6 +45,7 @@ only network access is the update check that you start yourself.
   to.
 - Resize, Canvas Size, Crop, rotate and flip, with the objects.
 - Copy and paste of objects, of pictures from other programs and of text.
+- Copy Picture, to paste all of the picture in a mail or a chat at once.
 - Zoom from 25% to 800%, with Ctrl and the mouse wheel.
 - Undo and redo of everything.
 - Opens PNG, JPEG, GIF, BMP, TIFF and WebP files, saves PNG, JPEG and BMP.
@@ -96,8 +99,8 @@ Every tool has a letter. The letters work when no text is being typed.
 | Tool        | Key | What it does                                                                |
 | ----------- | --- | --------------------------------------------------------------------------- |
 | Select      | S   | Moves and changes an object, or marks a part of the picture                 |
-| Pencil      | P   | Paints a line of sharp pixels                                               |
-| Brush       | B   | Paints a line with a soft edge                                              |
+| Pencil      | P   | Paints a thin line of sharp pixels, 1 pixel wide to start with              |
+| Brush       | B   | Paints a thick, round line with a smooth edge, 8 pixels to start with       |
 | Eraser      | E   | Paints with colour 2                                                        |
 | Fill        | F   | Colours an object, or a part of the picture that has one colour             |
 | Pick Color  | I   | Takes a colour from the picture, and goes back to the tool that was on      |
@@ -112,7 +115,8 @@ Every tool has a letter. The letters work when no text is being typed.
 | Hide        | D   | Drag a box over what is not for others to see                               |
 
 - Size in the toolbar is the width of a line, from 1 to 32 pixels. `[` and
-  `]` make it thinner and wider. The eraser has a size of its own.
+  `]` make it thinner and wider. The pencil, the brush and the eraser each
+  have a size of their own, and the other tools share one.
 - Filled Shapes, the last button of the toolbar, fills a new rectangle or
   ellipse with colour 2.
 - Shift keeps the line of the pencil, the brush and the eraser level, turns
@@ -285,7 +289,7 @@ It runs on 64-bit Windows 10 and 11.
 
 ## Data
 
-Settings (the colours, the size of a line, the font, the highlight, the way
+Settings (the colours, the sizes of the tools, the font, the highlight, the way
 to hide, the window position and the folder and the format of the last file)
 are in `%APPDATA%\paint4win\settings.json`. A picture is kept in memory;
 nothing of it is written to disk before you save it. The only network access

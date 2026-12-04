@@ -17,7 +17,7 @@ type Tip int
 
 const (
 	Pencil Tip = iota // square, and a pixel has the colour or has not
-	Brush             // round, with a soft edge
+	Brush             // round, with a smooth edge
 )
 
 // Stroke is a line while it is being drawn with the mouse. The picture

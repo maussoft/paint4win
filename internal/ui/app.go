@@ -58,8 +58,8 @@ const (
 // their icon and what the toolbar tells about them.
 var tools = [toolCount]struct{ menu, key, icon, tip string }{
 	toolSelect:    {"&Select", "S", "cursor", "move or change an object, or mark a part of the picture"},
-	toolPencil:    {"&Pencil", "P", "edit", "a line of sharp pixels"},
-	toolBrush:     {"&Brush", "B", "paint_brush", "a line with a soft edge"},
+	toolPencil:    {"&Pencil", "P", "edit", "a thin line of sharp pixels"},
+	toolBrush:     {"&Brush", "B", "paint_brush", "a thick, round line with a smooth edge"},
 	toolEraser:    {"&Eraser", "E", "eraser", "paints with color 2"},
 	toolFill:      {"&Fill", "F", "paint_bucket", "colors an object, or a part of the picture"},
 	toolPicker:    {"P&ick Color", "I", "eyedropper", "takes a color from the picture"},
@@ -890,20 +890,29 @@ func (a *App) restyle(change func(*paint.Object)) {
 }
 
 // width is the width of the line of the tool that is on.
-func (a *App) width() int {
-	if a.tool == toolEraser {
-		return a.cfg.Eraser
+func (a *App) width() int { return *a.widthOf(a.tool) }
+
+// widthOf is where the width of a tool is kept. The pencil, the brush and
+// the eraser each have their own, and the tools that make objects share
+// one.
+func (a *App) widthOf(t tool) *int {
+	switch t {
+	case toolPencil:
+		return &a.cfg.Pencil
+	case toolBrush:
+		return &a.cfg.Brush
+	case toolEraser:
+		return &a.cfg.Eraser
 	}
-	return a.cfg.Width
+	return &a.cfg.Width
 }
 
 // setWidth chooses the width of the line of the tool that is on, and of
 // the object that is selected.
 func (a *App) setWidth(w int) {
-	if a.tool == toolEraser {
-		a.cfg.Eraser = w
-	} else {
-		a.cfg.Width = w
+	width := a.widthOf(a.tool)
+	*width = w
+	if width == &a.cfg.Width {
 		if o := a.view.selected(); o != nil && lined(o) {
 			a.restyle(func(n *paint.Object) { n.Width = w })
 		}

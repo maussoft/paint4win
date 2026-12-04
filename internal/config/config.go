@@ -43,7 +43,9 @@ type Settings struct {
 	Color1 string `json:"color1"` // of lines and text, as #RRGGBB
 	Color2 string `json:"color2"` // of what is inside a shape, and of the eraser
 
-	Width  int  `json:"width"`  // of the line of the pencil, the brush and the shapes
+	Width  int  `json:"width"`  // of the line of the shapes
+	Pencil int  `json:"pencil"` // the width of the pencil
+	Brush  int  `json:"brush"`  // the width of the brush
 	Eraser int  `json:"eraser"` // the width of the eraser
 	Filled bool `json:"filled"` // a shape gets an inside
 
@@ -74,7 +76,7 @@ type Settings struct {
 // Default returns the settings of a first run.
 func Default() *Settings {
 	return &Settings{
-		Color1: "#000000", Color2: "#FFFFFF", Width: 3, Eraser: 12,
+		Color1: "#000000", Color2: "#FFFFFF", Width: 3, Pencil: 1, Brush: 8, Eraser: 12,
 		Highlight: HighlightYellow, Hide: HidePixelate,
 		Font: "Segoe UI", FontSize: 20, Format: "png",
 	}
@@ -131,6 +133,12 @@ func (s *Settings) Check() {
 	}
 	if !slices.Contains(Widths, s.Width) {
 		s.Width = d.Width
+	}
+	if !slices.Contains(Widths, s.Pencil) {
+		s.Pencil = d.Pencil
+	}
+	if !slices.Contains(Widths, s.Brush) {
+		s.Brush = d.Brush
 	}
 	if !slices.Contains(Widths, s.Eraser) {
 		s.Eraser = d.Eraser
