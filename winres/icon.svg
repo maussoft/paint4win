@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!--
+    The paint4win icon: a palette with three dabs of paint and a brush that
+    dips into it. It is drawn in the colours of the note4win icon and, like
+    that one, has no backdrop and sits on a 16 unit grid, so it stays
+    readable at 16 px (one grid unit is one pixel there). Rendered to PNG
+    by tools/genicon.
+  -->
+  <defs>
+    <linearGradient id="palette" gradientUnits="userSpaceOnUse" x1="16" y1="80" x2="208" y2="224">
+      <stop offset="0" stop-color="#8AD4FB"/>
+      <stop offset="1" stop-color="#3FA3EA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- palette, with the hole for the thumb -->
+  <path fill-rule="evenodd" fill="url(#palette)"
+        d="M88 80 H136 A72 72 0 0 1 136 224 H88 A72 72 0 0 1 88 80 Z
+           M176 160 A16 16 0 0 0 176 192 A16 16 0 0 0 176 160 Z"/>
+
+  <!-- dabs of paint -->
+  <circle cx="64" cy="144" r="16" fill="#E5392F"/>
+  <circle cx="80" cy="192" r="16" fill="#F29A0C"/>
+  <circle cx="128" cy="192" r="16" fill="#F4F7FA"/>
+
+  <!-- brush: handle, ring and hairs -->
+  <path d="M232 24 L176 80" stroke="#0B4F9E" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M180 76 L156 100" stroke="#F29A0C" stroke-width="32" fill="none"/>
+  <path d="M145 89 L167 111 Q150 136 120 136 Q120 106 145 89 Z" fill="#0B4F9E"/>
+</svg>
