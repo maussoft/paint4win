@@ -7,7 +7,7 @@
 -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="paint4win" Language="1033" Version="$(var.Version)"
-           Manufacturer="Maurits van der Schee" UpgradeCode="B77F5125-DDAD-4BF3-AAA8-40B2A08947EF">
+           Manufacturer="Maussoft B.V." UpgradeCode="B77F5125-DDAD-4BF3-AAA8-40B2A08947EF">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
              Description="paint4win $(var.Version)" Comments="The classic Paint, with text and shapes you can still change after saving"/>
     <Media Id="1" Cabinet="paint4win.cab" EmbedCab="yes"/>
