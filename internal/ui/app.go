@@ -12,8 +12,8 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/mevdschee/paint4win/internal/config"
-	"github.com/mevdschee/paint4win/internal/paint"
+	"github.com/maussoft/paint4win/internal/config"
+	"github.com/maussoft/paint4win/internal/paint"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"
@@ -21,8 +21,8 @@ import (
 
 const (
 	appName  = "paint4win"
-	repoURL  = "https://github.com/mevdschee/paint4win"
-	author   = "Maurits van der Schee"
+	repoURL  = "https://github.com/maussoft/paint4win"
+	author   = "Maussoft B.V."
 	untitled = "Untitled"
 	iconId   = 1 // RT_GROUP_ICON "#1" in winres/winres.json
 

@@ -6,8 +6,8 @@ import (
 	"image"
 	"image/color"
 
-	"github.com/mevdschee/paint4win/internal/config"
-	"github.com/mevdschee/paint4win/internal/paint"
+	"github.com/maussoft/paint4win/internal/config"
+	"github.com/maussoft/paint4win/internal/paint"
 	"github.com/rodrigocfd/windigo/win"
 )
 

@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/mevdschee/paint4win/internal/paint"
+	"github.com/maussoft/paint4win/internal/paint"
 )
 
 // textMetric is TEXTMETRICW.

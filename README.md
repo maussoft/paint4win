@@ -5,7 +5,7 @@ Every shape, arrow, text and pasted picture stays an object: click it a week
 later and move it, give it another colour or change its words. The file is
 still an ordinary PNG that every viewer, browser and chat app shows. Written
 in Go with [Windigo](https://github.com/rodrigocfd/windigo), as a sibling of
-[snip4win](https://github.com/mevdschee/snip4win).
+[snip4win](https://github.com/maussoft/snip4win).
 
 ![paint4win](screenshot1.png)
 
@@ -241,7 +241,7 @@ when it does not fit.
 
 `-` reads the picture from the standard input and opens it as a new picture
 without a file, for example `type shot.png | paint4win -` in a command prompt.
-[snip4win](https://github.com/mevdschee/snip4win) starts paint4win this way
+[snip4win](https://github.com/maussoft/snip4win) starts paint4win this way
 to edit a snip.
 
 `--demo` is for screenshots of paint4win itself: it opens with a picture
@@ -252,7 +252,7 @@ to use next to a real install.
 ## Install
 
 Download `paint4win-<version>-amd64.msi` from the
-[releases](https://github.com/mevdschee/paint4win/releases) and run it. It
+[releases](https://github.com/maussoft/paint4win/releases) and run it. It
 installs `paint4win.exe` in `%LOCALAPPDATA%\Programs\paint4win` and adds a
 "paint4win" shortcut to the Start menu. It installs for the current user
 only, so it does not need admin rights. Newer versions replace older ones.

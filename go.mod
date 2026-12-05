@@ -1,4 +1,4 @@
-module github.com/mevdschee/paint4win
+module github.com/maussoft/paint4win
 
 go 1.27.3
 
