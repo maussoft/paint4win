@@ -38,16 +38,16 @@
     "#1": {
       "0000": {
         "fixed": {
-          "file_version": "0.0.8.8",
-          "product_version": "0.0.8.8"
+          "file_version": "0.0.9.9",
+          "product_version": "0.0.9.9"
         },
         "info": {
           "0409": {
             "FileDescription": "paint4win",
-            "FileVersion": "0.0.8",
+            "FileVersion": "0.0.9",
             "OriginalFilename": "paint4win.exe",
             "ProductName": "paint4win",
-            "ProductVersion": "0.0.8"
+            "ProductVersion": "0.0.9"
           }
         }
       }
