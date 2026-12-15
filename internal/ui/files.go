@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/maussoft/paint4win/internal/diag"
 	"github.com/maussoft/paint4win/internal/paint"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/win"
@@ -108,6 +109,7 @@ func (a *App) open(path string) bool {
 	if abs, err := filepath.Abs(path); err == nil {
 		path = abs
 	}
+	logged := diag.File("open", path)
 	restore := waitCursor()
 	var p *paint.Picture
 	data, err := readFile(path)
@@ -115,6 +117,7 @@ func (a *App) open(path string) bool {
 		p, err = paint.Decode(data, a.typer)
 	}
 	restore()
+	logged(err)
 	if err != nil {
 		a.wnd.Hwnd().MessageBox("Cannot open "+path+".\n\n"+reason(err), appName, co.MB_ICONEXCLAMATION)
 		return false
@@ -214,6 +217,7 @@ func (a *App) write(path string) bool {
 			return false
 		}
 	}
+	logged := diag.File("save", path)
 	restore := waitCursor()
 	data, err := a.pic.Encode(format)
 	if err == nil {
@@ -226,6 +230,7 @@ func (a *App) write(path string) bool {
 		}
 	}
 	restore()
+	logged(err)
 	if err != nil {
 		h.MessageBox("Cannot save "+path+".\n\n"+reason(err), appName, co.MB_ICONEXCLAMATION)
 		return false

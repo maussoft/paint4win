@@ -296,6 +296,10 @@ are in `%APPDATA%\paint4win\settings.json`. A picture is kept in memory;
 nothing of it is written to disk before you save it. The only network access
 is the update check you start yourself.
 
+paint4win keeps no log. When you record a problem in bugs4win, paint4win sends to
+it what you do and what it does, with pictures of its windows, until you stop the
+recording. What you type in password boxes is left out.
+
 ## Build (on Linux)
 
 Install the tools once:
