@@ -320,6 +320,9 @@ committed. `run.sh` and `release.sh` generate it.
 bar itself, always white, and has no dark menus and scrollbars. `./run.sh
 --demo` opens with a made-up picture, see "Command line".
 
+`./screenshot.sh` makes the picture in this readme, with `--demo`
+in Wine and the title bar of Windows 11 drawn around it.
+
 The icon is `winres/icon.svg`. After changing it, run `go run ./tools/genicon`
 (needs Inkscape) to render the PNG files next to it. The icons of the toolbar
 are [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)
